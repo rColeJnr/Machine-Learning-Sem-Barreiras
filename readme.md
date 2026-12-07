@@ -78,6 +78,7 @@ Clique no botão **"Abrir no Colab"** de qualquer aula na tabela abaixo. O noteb
 ### 7. Coletando os Seus Próprios Dados
 * **APIs e JSON:** pedir dados do MyAnimeList à API [jikan-edge](https://github.com/LucasHenriqueDiniz/jikan-edge) com `requests`.
 * **Coleta responsável:** paginação, limites de uso e cache.
+* ℹ️ Cada aluno coleta os **seus próprios dados** (`RECOLETAR = True`): é preciso internet, e a coleta de 400 animes demora entre 8 e 20 minutos. Depois da primeira coleta, use `RECOLETAR = False` para reaproveitar o arquivo salvo.
 * **Melhores dados vs. melhores algoritmos:** os novos atributos melhoram o modelo?
 
 ---
