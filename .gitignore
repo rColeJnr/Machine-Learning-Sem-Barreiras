@@ -1,0 +1,18 @@
+# macOS
+.DS_Store
+
+# Ficheiros temporários do PowerPoint/Office
+~$*
+
+# Python / Jupyter
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+venv/
+
+# Modelos treinados (gerados por anime_data_model.py)
+*.pkl
+
+# Dados coletados na aula 7 (cada aluno coleta os seus)
+anime_jikan.csv

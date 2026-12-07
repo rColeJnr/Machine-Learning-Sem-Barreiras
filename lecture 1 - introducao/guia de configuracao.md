@@ -1,6 +1,6 @@
 # 🚀 Guia de Configuração: Machine Learning & Jupyter
 
- Este guia serve para ajudar com a instalacao e configuraco da sua maquina para rodar models de machine learning.
+Este guia serve para ajudar com a instalação e configuração da sua máquina para rodar modelos de machine learning.
 
 ---
 
@@ -8,7 +8,7 @@
 
 
 ### 1. Drivers de GPU 
-Certifique-se de atualizar o driver do seu GPU, se tiver.
+Se tiver uma placa gráfica (GPU), certifique-se de atualizar o seu driver. *(Opcional — não é necessário para este curso.)*
 
 ### 2. Gerenciamento de Pacotes: Miniconda
 Esqueça o instalador padrão do Python. O **Miniconda** é a versão leve do Anaconda e o padrão ouro para ML.
@@ -27,36 +27,41 @@ Sempre crie um ambiente novo para cada projeto. No terminal:
 conda create -n ml_env python=3.11
 conda activate ml_env
 ```
-*
+
 ### 2. Instalar as Bibliotecas Essenciais
 A maioria dos projetos de ML começa com estes pilares:
-- **NumPy**: Para calculos matematicos e arrays.
-- **Pandas**: Para manipulacao de tabelas de dados.
+- **NumPy**: Para cálculos matemáticos e arrays.
+- **Pandas**: Para manipulação de tabelas de dados.
 - **Scikit-Learn**: Para modelos de ML tradicionais (regressão, árvores, etc.).
 
-```
-Bash
+```bash
 pip install numpy pandas scikit-learn matplotlib seaborn
 ```
 
-### 3. Escolha o seu "sabor" de Deep Learning:
-Ou use ambos!
+**Atalho:** para instalar tudo o que este curso usa de uma vez, a partir da pasta do repositório:
+
+```bash
+pip install -r requirements.txt
+```
+
+### 3. (Opcional) Escolha o seu "sabor" de Deep Learning:
+Não é necessário para este curso, mas fica para o futuro. Ou use ambos!
 - **PyTorch**: favorito na pesquisa e cada vez mais popular na indústria
  - ```pip install torch torchvision torchaudio```
-- **TensorFlow**: favorito parap rodução em larga escala
+- **TensorFlow**: favorito para produção em larga escala
  - ```pip install tensorflow```
  
-##  Fase 3: Guia Rápido de Jupyter Notebook
+## 📓 Fase 3: Guia Rápido de Jupyter Notebook
 O Jupyter é onde 90% da ciência de dados acontece. Ele permite misturar código, fórmulas matemáticas e visualizações em um só lugar.
 ### 1. Instalação e Execução
 Dentro do seu ambiente ativo (ml_env):
-``` 
-Bash
+```bash
 pip install notebook
 jupyter notebook
 ```
-Isso abrirá um painel no seu navegador. Crie um novo notebook "Python 3"
-### .2. Atalhos Essenciais (Produtividade
+Isso abrirá um painel no seu navegador. Crie um novo notebook "Python 3".
+
+### 2. Atalhos Essenciais (Produtividade)
 | Atalho          | Ação                                                    |
 |-----------------|---------------------------------------------------------|
 | Shift + Enter   | Executa a célula e vai para a próxima                 |

@@ -1,0 +1,47 @@
+# Roda todos os notebooks do curso a cada push / pull request, para garantir que nada quebrou.
+name: Notebooks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  notebooks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+
+      - name: Instalar dependências
+        run: pip install -r requirements.txt pytest nbmake
+
+      # A ordem importa: a aula 3 gera os CSVs usados pelas aulas 4–6,
+      # e a aula 4 gera o modelo usado pela app.
+      # A aula 7 fica de fora porque depende de uma API externa (jikan-edge) e demora 8–20 min.
+      - name: Rodar notebooks (aulas 1–6)
+        run: |
+          pytest --nbmake --nbmake-timeout=900 \
+            "lecture 1 - introducao/introducao.ipynb" \
+            "lecture 2 - regressao/notebook.ipynb" \
+            "lecture 3 - data/limpeza_da_data.ipynb" \
+            "lecture 3 - data/eda_da_data.ipynb" \
+            "lecture 4 - model/modelo.ipynb" \
+            "lecture 5 - comparacao de modelos/comparacao_modelos.ipynb" \
+            "lecture 6 - classificacao/classificacao.ipynb"
+
+      - name: Os CSVs commitados batem com o código?
+        run: |
+          git diff --exit-code -- '*.csv' || {
+            echo "::error::Os notebooks da aula 3 geraram CSVs diferentes dos commitados. Rode os notebooks e faça commit dos CSVs atualizados."
+            exit 1
+          }
+
+      - name: Testar a app Streamlit
+        run: pytest tests/
